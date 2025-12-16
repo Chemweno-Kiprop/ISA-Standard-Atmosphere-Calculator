@@ -1,0 +1,70 @@
+# ISA Standard Atmosphere Calculator
+
+A Python GUI application that calculates atmospheric properties at different altitudes based on the International Standard Atmosphere (ISA) model.
+
+## Features
+
+- Calculate temperature, pressure, and density at any altitude up to 12,000 meters
+- Clean and intuitive graphical user interface built with Tkinter
+- Displays results in multiple units (Kelvin/Celsius for temperature, Pa/kPa for pressure)
+- Input validation and error handling
+
+## Physics Model
+
+The calculator uses the ISA standard atmosphere model for the troposphere (0-12,000m):
+
+- **Temperature**: Decreases linearly with altitude  
+  `T = T₀ - L × h`
+
+- **Pressure**: Decreases exponentially with altitude  
+  `P = P₀ × (1 - (L × h) / T₀)^(g / (R × L))`
+
+- **Density**: Calculated using the ideal gas law  
+  `ρ = P / (R × T)`
+
+### Constants Used
+- Sea level temperature (T₀): 288.15 K
+- Sea level pressure (P₀): 101,325 Pa
+- Temperature lapse rate (L): 0.0065 K/m
+- Gravitational acceleration (g): 9.80665 m/s²
+- Specific gas constant for dry air (R): 287.05 J/(kg·K)
+
+## Requirements
+
+- Python 3.x
+- tkinter (usually included with Python)
+
+## Installation
+
+1. Clone this repository:
+```bash
+git clone https://github.com/yourusername/isa-atmosphere-calculator.git
+cd isa-atmosphere-calculator
+```
+
+2. Run the application:
+```bash
+python Main.py
+```
+
+## Usage
+
+1. Enter an altitude value in meters (0-12,000m)
+2. Click "Calculate"
+3. View the atmospheric properties displayed:
+   - Temperature (in K and °C)
+   - Pressure (in Pa and kPa)
+   - Density (in kg/m³)
+
+## Limitations
+
+- Valid only for altitudes between 0 and 12,000 meters (troposphere)
+- Uses simplified ISA model (does not account for humidity, weather variations, etc.)
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Author
+
+Developed as part of self-taught aerospace engineering studies.
